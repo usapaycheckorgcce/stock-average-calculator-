@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Average Calculator</title>
+  <meta name="description" content="Use our free Stock Average Calculator to find your average cost per share across multiple purchases. Calculate weighted average buy price instantly — no signup, no ads." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://vcryptocoin.com/stock-average-calculator/" />
+
+  <meta property="og:title" content="Stock Average Calculator" />
+  <meta property="og:description" content="Calculate your average stock buy price across multiple purchases. Free, instant, and human-friendly." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://vcryptocoin.com/stock-average-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Stock Average Calculator – What It Is and Why Every Investor Needs One",
+    "description": "A complete guide to stock average calculators — how they work, the formula behind them, and how to use one to make smarter investment decisions.",
+    "url": "https://vcryptocoin.com/stock-average-calculator/",
+    "author": { "@type": "Organization", "name": "VCryptoCoin" },
+    "publisher": { "@type": "Organization", "name": "VCryptoCoin" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --text: #1a1a1a;
+      --muted: #666;
+      --soft: #f0ede6;
+      --border: #e8e3d8;
+      --accent: #1d4ed8;
+      --accent-light: #eff6ff;
+      --accent-hover: #1e40af;
+      --highlight: #92400e;
+      --highlight-bg: #fef3c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    /* ── LAYOUT ── */
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 36px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { color: #bbb; }
+
+    /* ── HERO ── */
+    .article-hero {
+      margin-bottom: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      margin-bottom: 18px;
+      color: #0f0f0f;
+    }
+
+    .intro-text {
+      font-size: 1.08rem;
+      color: #444;
+      line-height: 1.75;
+      max-width: 640px;
+    }
+
+    /* ── CTA BOX ── */
+    .cta-box {
+      background: var(--accent);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin: 40px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-box-text h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .cta-box-text p {
+      font-size: .9rem;
+      color: rgba(255,255,255,.75);
+    }
+
+    .cta-btn {
+      background: #fff;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .9rem;
+      padding: 12px 24px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+
+    .cta-btn:hover { background: #e0e7ff; }
+
+    /* ── CONTENT ── */
+    .content > * + * { margin-top: 24px; }
+
+    h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: #0f0f0f;
+      margin-top: 52px !important;
+      margin-bottom: -8px;
+      padding-top: 8px;
+      border-top: 2px solid var(--border);
+    }
+
+    h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-top: 32px !important;
+    }
+
+    p { color: #333; }
+
+    strong { color: #111; font-weight: 600; }
+
+    em { color: var(--highlight); font-style: italic; }
+
+    /* ── FORMULA ── */
+    .formula {
+      background: var(--highlight-bg);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      border-radius: 8px;
+      padding: 18px 22px;
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      color: #78350f;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    /* ── EXAMPLE BOX ── */
+    .example-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 20px 0;
+    }
+
+    .example-box .ex-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .ex-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+      margin-bottom: 16px;
+    }
+
+    .ex-table th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: .8rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ex-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      color: #222;
+    }
+
+    .ex-table tr:last-child td { border-bottom: none; }
+
+    .ex-result {
+      font-size: .95rem;
+      color: #111;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    /* ── INFO CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 520px) { .cards-grid { grid-template-columns: 1fr; } }
+
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .info-card .ic-icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .info-card .ic-title {
+      font-weight: 600;
+      font-size: .92rem;
+      color: #111;
+      margin-bottom: 6px;
+    }
+    .info-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── STEPS ── */
+    .steps { counter-reset: steps; padding: 0; list-style: none; margin: 16px 0; }
+
+    .steps li {
+      counter-increment: steps;
+      display: flex;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .95rem;
+      color: #333;
+      align-items: flex-start;
+    }
+
+    .steps li:last-child { border-bottom: none; }
+
+    .steps li::before {
+      content: counter(steps);
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .78rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote {
+      border-left: 4px solid var(--accent);
+      padding: 16px 24px;
+      background: var(--accent-light);
+      border-radius: 0 8px 8px 0;
+      margin: 24px 0;
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      color: #1e3a8a;
+      font-style: italic;
+    }
+
+    /* ── FAQ ── */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      padding: 16px 20px;
+      font-weight: 500;
+      font-size: .95rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      user-select: none;
+    }
+
+    .faq-q:hover { background: var(--soft); }
+
+    .faq-q .arrow {
+      color: var(--muted);
+      font-size: 1rem;
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 16px;
+      font-size: .92rem;
+      color: #444;
+      line-height: 1.75;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item.open .faq-a { display: block; padding-top: 14px; }
+
+    /* ── BACKLINK ── */
+    .backlink-wrap {
+      text-align: center;
+      padding: 40px 24px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-top: 48px;
+    }
+
+    .backlink-wrap p {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 10px;
+    }
+
+    .backlink-wrap a {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border-bottom: 2px solid rgba(29,78,216,.25);
+      padding-bottom: 2px;
+      transition: border-color .15s;
+    }
+
+    .backlink-wrap a:hover { border-color: var(--accent); }
+
+    /* ── DIVIDER ── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb" aria-label="breadcrumb">
+    <a href="https://vcryptocoin.com/">Home</a>
+    <span>›</span>
+    <a href="https://vcryptocoin.com/calculators/">Calculators</a>
+    <span>›</span>
+    <span>Stock Average Calculator</span>
+  </nav>
+
+  <!-- Hero -->
+  <div class="article-hero">
+    <div class="tag">Investing Tools</div>
+    <h1>Stock Average Calculator: The One Number Every Investor Gets Wrong</h1>
+    <p class="intro-text">
+      You've bought the same stock three times. Different prices, different dates. Now it's down —
+      and you're wondering: <em>what's my actual average?</em> Most investors guess. The ones who don't
+      make better decisions. Here's everything you need to know.
+    </p>
+  </div>
+
+  <!-- CTA Box -->
+  <div class="cta-box">
+    <div class="cta-box-text">
+      <h3>Try the Free Stock Average Calculator</h3>
+      <p>Instant results · No signup · No ads · Works for stocks, crypto &amp; ETFs</p>
+    </div>
+    <a href="https://vcryptocoin.com/stock-average-calculator/" rel="dofollow" class="cta-btn" target="_blank">
+      Open Calculator →
+    </a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+
+    <h2>What Exactly Is a Stock Average Calculator?</h2>
+    <p>
+      A stock average calculator figures out your <strong>weighted average cost per share</strong> across
+      multiple purchases of the same stock. It sounds simple, but it's one of those things most investors
+      either ignore or calculate wrong — and it matters more than you'd think.
+    </p>
+    <p>
+      Say you bought 50 shares of Infosys at ₹1,800 last year. Then you bought 30 more at ₹1,500 when
+      it dipped. What's your average? It's not ₹1,650 — that would only be true if you bought equal
+      amounts both times. Your actual average is closer to ₹1,688, because you bought more at the
+      higher price. A stock average calculator handles this correctly every time.
+    </p>
+
+    <div class="pull-quote">
+      "Knowing your real average isn't about being a spreadsheet person. It's about not making a
+      decision based on a number you made up in your head."
+    </div>
+
+    <h2>The Formula (And Why Simple Averaging Is Wrong)</h2>
+    <p>
+      The correct formula is a <strong>weighted average</strong>, not a simple average. Here's
+      the difference:
+    </p>
+
+    <div class="formula">
+      Average Price per Share = Total Amount Invested ÷ Total Shares Held
+    </div>
+
+    <p>
+      A simple average just adds up all the prices and divides by how many times you bought. That
+      ignores the fact that you might have bought 10 shares one time and 200 shares another. The
+      weighted average accounts for <em>how much money</em> went in at each price — which is what
+      actually determines your break-even point.
+    </p>
+
+    <div class="example-box">
+      <div class="ex-label">Real-World Example — TCS Position</div>
+      <table class="ex-table">
+        <thead>
+          <tr>
+            <th>Purchase</th>
+            <th>Price / Share</th>
+            <th>Shares</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Buy 1 — Jan</td><td>₹3,800</td><td>10</td><td>₹38,000</td></tr>
+          <tr><td>Buy 2 — Mar</td><td>₹3,400</td><td>20</td><td>₹68,000</td></tr>
+          <tr><td>Buy 3 — Jun</td><td>₹3,600</td><td>15</td><td>₹54,000</td></tr>
+        </tbody>
+      </table>
+      <div class="ex-result">
+        Total invested: <strong>₹1,60,000</strong> &nbsp;·&nbsp; Total shares: <strong>45</strong>
+        &nbsp;·&nbsp; <strong>Average price: ₹3,555.56</strong>
+        <br /><small style="color:#888;font-size:.8rem">Simple average would have said ₹3,600 — which is wrong.</small>
+      </div>
+    </div>
+
+    <h2>Why This Number Actually Matters</h2>
+    <p>
+      Your average cost per share is your personal break-even price. If the stock is below that number,
+      you're in the red. Above it, you're in profit. Without knowing this number precisely, every
+      decision you make — hold, sell, buy more — is built on a shaky foundation.
+    </p>
+
+    <div class="cards-grid">
+      <div class="info-card">
+        <div class="ic-icon">🎯</div>
+        <div class="ic-title">Clear Break-Even Point</div>
+        <p>Know exactly at what price your position turns profitable — not a rough guess.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🧠</div>
+        <div class="ic-title">Emotion-Free Decisions</div>
+        <p>Replace "I think I'm up" with "I'm up 12.4%." Facts beat feelings every time.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">📊</div>
+        <div class="ic-title">Smarter Averaging Down</div>
+        <p>See in real time how each new purchase shifts your average before you commit.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🧾</div>
+        <div class="ic-title">Tax Calculations</div>
+        <p>Average cost basis is used in capital gains calculations for partial sells in many countries.</p>
+      </div>
+    </div>
+
+    <h2>How to Use the Stock Average Calculator on VCryptoCoin</h2>
+    <p>
+      The <a href="https://vcryptocoin.com/stock-average-calculator/" rel="dofollow">stock average calculator at VCryptoCoin</a>
+      is built for real investors, not finance professionals. There's nothing to install, no account
+      needed, and it takes about 30 seconds to get your answer.
+    </p>
+
+    <ol class="steps">
+      <li>Open the calculator and you'll see two default rows — one for each purchase tranche.</li>
+      <li>Enter the price per share and the number of shares for your first buy.</li>
+      <li>Fill in the second row for your next purchase. The running average updates as you type.</li>
+      <li>Click <strong>"Add Purchase"</strong> to add more tranches — as many as you need.</li>
+      <li>Hit <strong>"Calculate Average"</strong> to see your average cost, total invested, total shares, and a full breakdown table.</li>
+    </ol>
+
+    <p>
+      The result section shows you everything at once: average price per share, total capital deployed,
+      and each purchase's percentage contribution to your total position. No back-and-forth, no scrolling.
+    </p>
+
+    <h2>Averaging Down vs. Averaging Up — Two Strategies, One Tool</h2>
+
+    <h3>Averaging Down</h3>
+    <p>
+      This means buying more shares as the price falls. Your average drops with each purchase, lowering
+      your break-even point. It's a popular strategy, but it only makes sense if you still believe in
+      the stock's fundamentals — you're not just throwing good money after bad.
+    </p>
+
+    <h3>Averaging Up</h3>
+    <p>
+      Less talked about but equally valid: buying more as the price rises, once a stock's momentum
+      and thesis are confirmed. Your average rises, but so does the confidence behind the position.
+      Many of the best long-term trades look like this in hindsight.
+    </p>
+
+    <p>
+      The calculator doesn't judge which strategy you're using. It just tells you where you stand
+      after every decision — which is all you actually need from a tool like this.
+    </p>
+
+    <h2>Works for Stocks, Crypto, ETFs, and Mutual Funds</h2>
+    <p>
+      The math doesn't care what you're buying. Whether you're DCA-ing into Bitcoin every week,
+      building a position in a Nifty 50 ETF, or buying mid-cap stocks in pieces over a few months —
+      the formula is identical. Enter price per unit and number of units, and you get your weighted
+      average. Simple as that.
+    </p>
+
+    <hr />
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">What's the difference between average price and average cost basis? <span class="arrow">▾</span></div>
+      <div class="faq-a">They're often used interchangeably, but technically "cost basis" can include additional costs like brokerage fees and taxes. The average price this calculator computes is based on the raw buy prices and quantities. For tax purposes, you may want to factor in transaction costs to get a precise cost basis.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Can I use this for SIP (Systematic Investment Plan) calculations? <span class="arrow">▾</span></div>
+      <div class="faq-a">Yes. For SIPs, each monthly instalment is a separate purchase at a different NAV. Just enter each instalment's NAV and the number of units you received, and the calculator will give you the accurate average NAV across all your SIP installments.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">What if I sold some shares in between — does that affect the average? <span class="arrow">▾</span></div>
+      <div class="faq-a">If you've sold some shares, the average cost of your remaining position depends on which accounting method you use (FIFO, LIFO, or average cost). This calculator computes the average across purchases only. For sold positions, we recommend tracking net quantity held separately.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">How is this different from VWAP? <span class="arrow">▾</span></div>
+      <div class="faq-a">VWAP (Volume Weighted Average Price) is a market-level metric that calculates the average price of a stock traded throughout the day, weighted by volume. This calculator computes your personal average buy price — a portfolio-level metric that's specific to your own trades, not the overall market.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Is there a limit to how many purchases I can add? <span class="arrow">▾</span></div>
+      <div class="faq-a">No. The <a href="https://vcryptocoin.com/stock-average-calculator/" rel="dofollow">VCryptoCoin stock average calculator</a> lets you add as many purchase rows as you need. There's no hard cap — it handles large multi-tranche positions just as smoothly as simple two-buy scenarios.</div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Do I need to create an account to use it? <span class="arrow">▾</span></div>
+      <div class="faq-a">No account, no signup, no email required. The calculator is completely free and works instantly in your browser. Your data stays on your device — nothing is stored or tracked.</div>
+    </div>
+
+  </div><!-- end .content -->
